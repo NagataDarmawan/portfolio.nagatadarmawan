@@ -145,7 +145,7 @@ export default function About() {
             {/* Tombol Aksi */}
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
               <Button
-                href="#projects"
+                href="/projects"
                 variant="primary"
                 className="w-full sm:w-auto"
               >
@@ -153,6 +153,9 @@ export default function About() {
               </Button>
               <Button
                 href="/cv.pdf"
+                download="CV-Nagata-Darmawan.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 variant="outline"
                 className="w-full sm:w-auto"
               >

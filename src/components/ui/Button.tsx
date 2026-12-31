@@ -1,13 +1,16 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 
 interface ButtonProps {
   children: ReactNode;
   href?: string;
   variant?: "primary" | "outline";
   className?: string;
-  onClick?: () => void;
+  onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   type?: "button" | "submit" | "reset";
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
 }
 
 export default function Button({
@@ -17,6 +20,9 @@ export default function Button({
   className = "",
   onClick,
   type = "button",
+  target,
+  rel,
+  download,
 }: ButtonProps) {
   const baseStyles =
     "group inline-flex -skew-x-12 items-center justify-center border-2 px-6 py-3 text-sm font-semibold shadow-[4px_4px_0_0_var(--color-ink)] transition-all duration-200 cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none sm:px-7";
@@ -29,7 +35,9 @@ export default function Button({
   const combinedStyles = `${baseStyles} ${variants[variant]} ${className}`;
 
   if (href) {
-    const isInternal = href.startsWith("/");
+    const isHash = href.startsWith("#");
+    const isFile = href.endsWith(".pdf") || Boolean(download);
+    const isInternal = href.startsWith("/") && !isFile;
 
     if (isInternal) {
       return (
@@ -45,8 +53,9 @@ export default function Button({
       <a
         href={href}
         onClick={onClick}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isHash ? target : (target ?? "_blank")}
+        rel={isHash ? rel : (rel ?? "noopener noreferrer")}
+        download={download}
         className={combinedStyles}
       >
         <span className="inline-flex skew-x-12 items-center gap-2">
