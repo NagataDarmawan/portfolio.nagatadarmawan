@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   title: "Nagata Darmawan | Software Developer",
   description:
     "Building Digital Solutions Through Technology. Portfolio of Nagata Darmawan, D4 Teknik Informatika student.",
+  icons: {
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
+  },
 };
 
 export default function RootLayout({
