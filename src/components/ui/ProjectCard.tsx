@@ -55,7 +55,7 @@ export default function ProjectCard({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-ink via-[#1f1f1f] to-ink px-6 pb-28 text-center sm:pb-32">
-            <span className="break-words text-2xl font-extrabold leading-tight tracking-tight text-cream/90 uppercase sm:text-3xl">
+            <span className="break-words text-2xl font-extrabold leading-tight tracking-tight text-cream/90 sm:text-3xl">
               {project.title}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function ProjectCard({
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-cream/65">
                 {project.year}
               </p>
-              <h3 className="mt-1 text-lg font-extrabold leading-snug tracking-tight text-cream uppercase sm:text-xl">
+              <h3 className="mt-1 text-lg font-extrabold leading-snug tracking-tight text-cream sm:text-xl">
                 {project.title}
               </h3>
             </div>

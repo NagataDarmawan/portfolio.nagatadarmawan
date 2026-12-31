@@ -89,7 +89,7 @@ export default function Projects() {
       {/* Header Section */}
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 md:px-12 lg:px-16">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-4 inline-flex w-fit -skew-x-12 items-center border border-cream/35 bg-cream/15 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-cream">
+          <div className="mb-4 inline-flex w-fit -skew-x-12 items-center border border-cream/35 bg-cream/15 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-widest text-cream">
             <span className="skew-x-12">{t.eyebrow}</span>
           </div>
 
@@ -202,7 +202,7 @@ export default function Projects() {
           <Button
             href="/projects"
             variant="outline"
-            className="!font-mono !text-xs !font-bold uppercase tracking-wider"
+            className="!font-mono !text-xs !font-bold tracking-wider"
           >
             {t.viewAllLabel} <span aria-hidden="true">→</span>
           </Button>

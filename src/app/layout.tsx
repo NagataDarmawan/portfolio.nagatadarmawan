@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Preloader from "@/components/ui/Preloader";
+import FloatingAiButton from "@/components/ui/FloatingAiButton";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -41,6 +42,7 @@ export default function RootLayout({
         <LanguageProvider>
           <Preloader />
           {children}
+          <FloatingAiButton />
         </LanguageProvider>
       </body>
     </html>

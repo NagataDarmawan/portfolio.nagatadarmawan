@@ -12,7 +12,7 @@ import { projects as projectsId } from "@/data/i18n/id/projects";
 import { projects as projectsEn } from "@/data/i18n/en/projects";
 import { projects as projectsJa } from "@/data/i18n/ja/projects";
 
-type FilterKey = "all" | ProjectItem["category"];
+type FilterKey = "all" | "live";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
   const filteredProjects =
     filter === "all"
       ? projectsData
-      : projectsData.filter((p) => p.category === filter);
+      : projectsData.filter((p) => Boolean(p.demoUrl?.trim()));
 
   const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
   const startIndex = currentPage * ITEMS_PER_PAGE;
@@ -43,6 +43,7 @@ export default function ProjectsPage() {
 
   const filterOptions: { key: FilterKey; label: string }[] = [
     { key: "all", label: t.filterAll },
+    { key: "live", label: "Live Demo" },
   ];
 
   const handleFilterChange = (key: FilterKey) => {

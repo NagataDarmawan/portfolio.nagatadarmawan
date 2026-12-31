@@ -20,6 +20,14 @@ export default function Hero() {
   const { lang } = useLanguage();
   const t = heroText[lang];
 
+  const handleScrollTo = (sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.pushState(null, "", `#${sectionId}`);
+    }
+  };
+
   return (
     <section
       id="home"
@@ -75,16 +83,16 @@ export default function Hero() {
           {/* Call to Action (CTA) */}
           <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 lg:mt-8">
             <Button
-              href="#projects"
               variant="primary"
               className="w-full sm:w-auto"
+              onClick={() => handleScrollTo("projects")}
             >
               {t.ctaPrimary}
             </Button>
             <Button
-              href="#contact"
               variant="outline"
               className="w-full sm:w-auto"
+              onClick={() => handleScrollTo("contact")}
             >
               {t.ctaSecondary}
             </Button>

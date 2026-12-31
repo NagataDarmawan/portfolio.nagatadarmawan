@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
@@ -40,8 +41,23 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const { lang } = useLanguage();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const t = translations[lang];
+
+  const handleContactClick = () => {
+    setIsOpen(false);
+    if (pathname === "/") {
+      const target = document.getElementById("contact");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.pushState(null, "", "#contact");
+      }
+    } else {
+      router.push("/#contact");
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -114,8 +130,8 @@ export default function Navbar() {
 
             {/* Tombol Contact / Hubungi (Oranye di Hero, Cream saat di-scroll) */}
             <Button
-              href="/#contact"
               variant="primary"
+              onClick={handleContactClick}
               className={`!px-5 !py-2 !text-xs ${
                 isScrolled
                   ? "!bg-cream !text-ink hover:!bg-cream-dark"
@@ -183,10 +199,9 @@ export default function Navbar() {
 
           <div className="mt-6 w-full">
             <Button
-              href="/#contact"
               variant="primary"
               className="w-full !bg-cream !py-3.5 !text-sm !text-ink hover:!bg-cream-dark"
-              onClick={() => setIsOpen(false)}
+              onClick={handleContactClick}
             >
               {t.contact}
             </Button>
