@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nagata Darmawan — Personal Brand & Web Portfolio
 
-## Getting Started
+Website personal branding, portofolio, dan dokumentasi belajar pribadi milik **Nagata Darmawan** yang mencakup bidang pengembangan web, keuangan, sistem informasi, serta berbagai proyek pilihan. Dilengkapi dengan asisten AI interaktif berbasis RAG (*Retrieval-Augmented Generation*) dan dukungan multibahasa.
 
-First, run the development server:
+**Live Demo:** [portofolionagatadarmawan.vercel.app](https://portofolionagatadarmawan.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Fitur Utama
+
+- **Multibahasa (ID / EN / JA):** Dukungan penuh tiga bahasa (Indonesia, Inggris, dan Jepang) menggunakan React Context.
+- **Tema Terang & Gelap:** Palet warna minimalis kontras tinggi (`cream` / `ink` / `accent`) dengan transisi halus.
+- **Asisten AI (Nagata AI) Berbasis RAG:**
+  - Terintegrasi dengan **Google Gemini API** (`gemini-3.5-flash-lite`) melalui Next.js API Route (`/api/chat`).
+  - Konteks jawaban difilter langsung dari knowledge base lokal menggunakan *retriever* sehingga jawaban akurat, ringkas, dan bebas halusinasi.
+  - Maskot robot interaktif (`RobotMascot`) dengan tombol melayang (*floating button*) di pojok kanan bawah.
+  - Pembatasan panjang input maksimal **300 karakter** di sisi frontend maupun backend untuk efisiensi token dan keamanan API.
+  - Otomatis mengubah URL live demo di dalam pesan balasan AI menjadi tautan yang dapat diklik.
+- **Daftar & Detail Proyek Dinamis:**
+  - Halaman daftar proyek (`/projects`) dengan filter kategori, *card* bertema gelap lengkap dengan *offset shadow* aksen oranye, dan *thumbnail* `aspect-[16/10]` (`object-contain` + *background blur*) agar tangkapan layar tidak terpotong.
+  - Halaman detail proyek berbasis *dynamic routing* (`/projects/[id]`).
+- **Bagian Pendidikan Modular:** Data dan komponen pendidikan yang terstruktur serta mendukung terjemahan multibahasa.
+- **Responsif & Interaktif:** Dirancang optimal untuk tampilan desktop maupun mobile, dilengkapi animasi *reveal* dan *marquee*.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Bahasa:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **AI / LLM:** Google Gemini API (`@google/genai`)
+- **Deployment:** Vercel
+
+---
+
+## 📁 Struktur Folder Utama
+
+```text
+├── public/
+│   └── images/projects/        # Aset thumbnail proyek
+├── src/
+│   ├── app/
+│   │   ├── api/chat/           # API Route untuk Nagata AI (RAG + Gemini)
+│   │   ├── lib/chatbot/        # Knowledge base & retriever RAG
+│   │   ├── projects/           # Halaman daftar & detail proyek ([id])
+│   │   └── globals.css         # Variabel tema, utility, & animasi CSS
+│   ├── components/
+│   │   ├── chatbot/            # ChatWindow & RobotMascot
+│   │   ├── education/          # Komponen modular bagian pendidikan
+│   │   ├── projects/           # ProjectCard & ProjectGridCard
+│   │   ├── sections/           # Section utama beranda
+│   │   └── ui/                 # FloatingAiButton & elemen UI lainnya
+│   ├── context/                # LanguageContext (ID/EN/JA)
+│   └── data/                   # Data proyek, pendidikan, & kamus i18n
+├── .env.example                # Template environment variable
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Menjalankan Secara Lokal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone repositori**
+   ```bash
+   git clone [https://github.com/NagataDarmawan/](https://github.com/NagataDarmawan/)<nama-repo-kamu>.git
+   cd <nama-repo-kamu>
+   ```
 
-## Learn More
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Konfigurasi Environment Variable**
+   Salin file `.env.example` menjadi `.env.local`, lalu isi dengan API key Gemini milikmu:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+   *(File `.env.local` sudah otomatis diabaikan oleh `.gitignore` agar aman dari commit ke GitHub.)*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Jalankan server development**
+   ```bash
+   npm run dev
+   ```
+   Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## ☁️ Deployment (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push proyek ke GitHub.
+2. Hubungkan repositori ke **Vercel**.
+3. Tambahkan `GEMINI_API_KEY` di menu **Project Settings → Environment Variables**.
+4. Deploy proyek (atau lakukan **Redeploy** jika API key baru ditambahkan setelah build pertama).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 📝 Lisensi
+
+Dibuat oleh **Nagata Darmawan** — © 2026.
