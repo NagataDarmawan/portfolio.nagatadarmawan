@@ -49,7 +49,13 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
 
       {/* Area Pesan */}
       <div className="flex h-60 flex-col gap-3 overflow-y-auto p-4 text-sm">
-        <div className="max-w-[85%] border border-ink/15 bg-cream-dark px-3.5 py-2.5 leading-relaxed text-ink">
+        {/* Bubble Pesan AI dengan ekor menunjuk ke kiri */}
+        <div className="relative ml-2 max-w-[85%] self-start border border-ink/20 bg-cream-dark px-3.5 py-2.5 leading-relaxed text-ink">
+          {/* Ekor bubble (border luar + isi dalam) */}
+          <span
+            aria-hidden="true"
+            className="absolute -left-[7px] top-3 h-3 w-3 rotate-45 border-b border-l border-ink/20 bg-cream-dark"
+          />
           Halo! Saya asisten AI milik Nagata. Nantinya kamu bisa bertanya
           tentang proyek, skill, atau pengalaman saya di sini.
         </div>
