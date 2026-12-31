@@ -1,0 +1,165 @@
+export interface ProjectItem {
+  id: string;
+  category: "software" | "data" | "system";
+  title: string;
+  year: string;
+  // Penjelasan singkat (untuk card di beranda & halaman /projects)
+  summary: {
+    id: string;
+    en: string;
+    ja: string;
+  };
+  // Penjelasan panjang (khusus halaman detail /projects/[slug])
+  description?: {
+    id: string;
+    en: string;
+    ja: string;
+  };
+  tags: string[];
+  imageUrl?: string; // Isi URL atau path lokal "/images/..." (opsional)
+  demoUrl?: string;
+  repoUrl?: string;
+}
+
+export const projectsData: ProjectItem[] = [
+  {
+    id: "agrofly",
+    category: "software",
+    title: "AgroFly",
+    year: "2026",
+    summary: {
+      id: "Platform web modern untuk layanan dan solusi pemantauan pertanian berbasis teknologi drone.",
+      en: "Modern web platform for drone-based agricultural monitoring services and solutions.",
+      ja: "ドローン技術を活用した農業モニタリングサービス・ソリューションのためのモダンなWebプラットフォーム。",
+    },
+    description: {
+      id: "AgroFly adalah platform web yang dirancang untuk memperkenalkan dan mengelola layanan pertanian berbasis teknologi drone. Tampilan antarmuka dibangun agar informatif, cepat diakses, dan responsif di berbagai ukuran layar.\n\nProyek ini difokuskan pada penyajian layanan secara terstruktur serta kemudahan bagi pengunjung untuk memahami manfaat otomasi dan pemetaan udara di sektor pertanian modern.",
+      en: "AgroFly is a web platform designed to showcase and manage drone-based agricultural services. The interface is built to be informative, fast, and responsive across different screen sizes.\n\nThis project focuses on structured service presentation and making it easy for visitors to understand the benefits of automation and aerial mapping in modern agriculture.",
+      ja: "AgroFlyは、ドローン技術を活用した農業サービスを紹介・管理するために設計されたWebプラットフォームです。さまざまな画面サイズで快適に閲覧できるよう、高速でレスポンシブなインターフェースを採用しています。\n\n現代農業における自動化や空撮マッピングのメリットを分かりやすく伝えるため、サービス情報を整理して構成しています。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/agrofly.png",
+    demoUrl: "https://agrofly.vercel.app",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "persekat-tegal",
+    category: "software",
+    title: "Persekat Tegal",
+    year: "2026",
+    summary: {
+      id: "Konsep website penggemar tidak resmi untuk klub sepak bola Persekat Tegal dengan sorotan laga, profil skuad, dan klasemen.",
+      en: "Unofficial fan website concept for Persekat Tegal football club featuring match highlights, squad profiles, and standings.",
+      ja: "サッカークラブ「Persekat Tegal」の非公式ファンサイトコンセプト。試合ハイライト、選手プロフィール、順位表を掲載。",
+    },
+    description: {
+      id: "Persekat Tegal (BolaTegal) adalah konsep website penggemar tidak resmi untuk mendukung klub sepak bola lokal Persekat Tegal. Website ini menyajikan informasi pertandingan, sorotan laga, profil skuad, hingga klasemen liga dalam satu tampilan yang bersih.\n\nDibangun dengan fokus pada kecepatan akses dan kenyamanan membaca baik melalui perangkat desktop maupun ponsel bagi para suporter.",
+      en: "Persekat Tegal (BolaTegal) is an unofficial fan website concept dedicated to supporting the local football club Persekat Tegal. It brings together match information, highlights, squad profiles, and league standings in one clean interface.\n\nBuilt with a focus on fast loading and comfortable readability for supporters on both desktop and mobile devices.",
+      ja: "Persekat Tegal（BolaTegal）は、地元サッカークラブPersekat Tegalを応援する非公式ファンサイトのコンセプトです。試合情報、ハイライト、選手プロフィール、リーグ順位表をシンプルで見やすいUIにまとめています。\n\nデスクトップとモバイルの両方で快適に閲覧できるよう、表示速度と読みやすさを重視して構築しました。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/persekat-tegal.png",
+    demoUrl: "https://bolategal.vercel.app",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "ribuanmdpl",
+    category: "software",
+    title: "ribuanMDPL.id",
+    year: "2026",
+    summary: {
+      id: "Website informasi dan eksplorasi pendakian gunung serta wisata alam ketinggian di Indonesia.",
+      en: "Information and exploration website for mountain hiking and high-altitude nature destinations in Indonesia.",
+      ja: "インドネシアの登山・山岳自然スポットを紹介する情報・探索Webサイト。",
+    },
+    description: {
+      id: "ribuanMDPL.id adalah platform web yang dirancang untuk menghadirkan informasi dan eksplorasi seputar aktivitas pendakian gunung serta destinasi alam di dataran tinggi Indonesia.\n\nAntarmuka dibuat responsif dan mudah dijelajahi sehingga pengguna dapat menemukan informasi rute dan destinasi secara nyaman melalui berbagai perangkat.",
+      en: "ribuanMDPL.id is a web platform created to provide information and exploration around mountain hiking and highland nature destinations in Indonesia.\n\nThe interface is crafted to be responsive and easy to browse, allowing users to explore routes and destinations smoothly across devices.",
+      ja: "ribuanMDPL.idは、インドネシアの登山や高原の自然スポットに関する情報を提供・探索するためのWebプラットフォームです。\n\nさまざまなデバイスからルートやスポット情報を快適に閲覧できるよう、レスポンシブで使いやすいインターフェースを実装しています。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/ribuanmdpl.png",
+    demoUrl: "https://ribuanmdpl.vercel.app",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "nagata-darmawan",
+    category: "software",
+    title: "Nagata Darmawan",
+    year: "2026",
+    summary: {
+      id: "Website portofolio dan dokumentasi belajar pribadi yang mencakup pengembangan web, keuangan, serta proyek pilihan.",
+      en: "Personal portfolio and learning documentation website covering web development, finance, and selected projects.",
+      ja: "Web開発、金融、および制作プロジェクトをまとめた個人ポートフォリオ・学習記録サイト。",
+    },
+    description: {
+      id: "Nagata Darmawan adalah website personal branding, portofolio, dan dokumentasi belajar pribadi yang mencakup bidang pengembangan web, keuangan, serta berbagai proyek teknologi yang dikerjakan.\n\nDibangun menggunakan Next.js dan Tailwind CSS dengan dukungan multibahasa (ID/EN/JA), navigasi dinamis, halaman daftar proyek dengan filter serta paginasi, dan halaman detail proyek berbasis dynamic routing.",
+      en: "Nagata Darmawan is a personal branding, portfolio, and learning documentation website covering web development, finance, and various technology projects.\n\nBuilt with Next.js and Tailwind CSS, it features multi-language support (ID/EN/JA), dynamic navigation, a project index with filtering and pagination, and dynamic routing for individual project detail pages.",
+      ja: "Nagata Darmawanは、Web開発、金融、各種テクノロジープロジェクトを扱うパーソナルブランディング・ポートフォリオ兼学習記録サイトです。\n\nNext.jsとTailwind CSSで構築され、多言語対応（ID/EN/JA）、動的ナビゲーション、フィルタ・ページネーション付きプロジェクト一覧、動的ルーティングによる詳細ページを備えています。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/nagata-darmawan.png",
+    demoUrl: "https://nagatadarmawan.vercel.app",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "angonduit",
+    category: "software",
+    title: "AngonDuit",
+    year: "2026",
+    summary: {
+      id: "Aplikasi pelacak portofolio investasi multi-mata uang (IDR/USD) dengan pencatatan dividen, IPO, dan ekspor laporan.",
+      en: "Multi-currency (IDR/USD) investment portfolio tracker with dividend logging, IPO conversion, and report exports.",
+      ja: "配当記録、IPO管理、レポート出力機能を備えた多通貨（IDR/USD）投資ポートフォリオ管理アプリ。",
+    },
+    description: {
+      id: "AngonDuit adalah aplikasi pelacak portofolio investasi pribadi yang mendukung pencatatan aset dalam mata uang IDR maupun USD dalam satu dashboard terpadu. Dibangun menggunakan Next.js di sisi frontend, Express.js sebagai backend API, dan Prisma ORM.\n\nAplikasi ini mempermudah pencatatan alokasi saham dan E-IPO beserta konversi otomatisnya, riwayat dividen, hingga fitur ekspor laporan ke format Excel/CSV untuk kebutuhan analisis lanjutan.",
+      en: "AngonDuit is a personal investment portfolio tracker that supports tracking assets in both IDR and USD within a single unified dashboard. Built with Next.js on the frontend, Express.js for the backend API, and Prisma ORM.\n\nIt simplifies tracking stock and E-IPO allocations with automated conversion, dividend history, and report exports to Excel/CSV formats for further analysis.",
+      ja: "AngonDuitは、IDRとUSDの両通貨の資産を単一のダッシュボードで一元管理できる個人向け投資ポートフォリオ管理アプリです。フロントエンドにNext.js、バックエンドAPIにExpress.js、ORMにPrismaを採用しています。\n\n株式やE-IPOの配分・自動換算、配当履歴の記録、さらに分析用のExcel/CSV形式でのレポート出力機能を備えています。",
+    },
+    tags: ["Next.js", "Express.js", "Prisma"],
+    imageUrl: "/images/projects/angonduit.png",
+    demoUrl: "",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "simestra",
+    category: "system",
+    title: "SIMESTRA Ekstrakurikuler",
+    year: "2026",
+    summary: {
+      id: "Platform manajemen kegiatan ekstrakurikuler sekolah dengan pembagian hak akses Superadmin dan Pengelola.",
+      en: "School extracurricular management platform with role-based access for Superadmin and Coordinators.",
+      ja: "特権管理者と担当者ごとの権限管理を備えた学校の部活動・課外活動管理プラットフォーム。",
+    },
+    description: {
+      id: "SIMESTRA Ekstrakurikuler adalah platform web untuk mendigitalisasi pengelolaan kegiatan ekstrakurikuler di lingkungan sekolah. Sistem ini memisahkan hak akses antara peran Superadmin dan Pengelola Ekskul agar proses pendataan, penjadwalan, dan pemantauan kegiatan berjalan lebih tertata.\n\nDibangun menggunakan Next.js, Tailwind CSS, dan PostgreSQL dengan tampilan yang responsif agar mudah diakses baik oleh pihak sekolah maupun pengelola.",
+      en: "SIMESTRA Ekstrakurikuler is a web platform designed to digitize school extracurricular management. It separates permissions between Superadmin and Coordinator roles to keep data management, scheduling, and activity monitoring well organized.\n\nBuilt with Next.js, Tailwind CSS, and PostgreSQL with a responsive interface accessible for both school administrators and coordinators.",
+      ja: "SIMESTRA Ekstrakurikulerは、学校の部活動・課外活動管理をデジタル化するWebプラットフォームです。特権管理者と担当者の権限を分離することで、データ管理やスケジュール調整、活動状況の確認を効率化します。\n\nNext.js、Tailwind CSS、PostgreSQLを用いて構築され、レスポンシブなUIでどこからでも利用できます。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "PostgreSQL"],
+    imageUrl: "/images/projects/simestra.png",
+    demoUrl: "",
+    repoUrl: "https://github.com/",
+  },
+  {
+    id: "simap-presensi",
+    category: "system",
+    title: "SIMAP Presensi",
+    year: "2026",
+    summary: {
+      id: "Sistem manajemen absensi dan presensi digital untuk memantau kehadiran serta merekap laporan secara terstruktur.",
+      en: "Digital attendance management system for tracking presence and generating structured reports.",
+      ja: "出欠状況を追跡し、整理されたレポートを作成するためのデジタル出席管理システム。",
+    },
+    description: {
+      id: "SIMAP Presensi adalah sistem informasi yang dirancang untuk mempermudah pencatatan, pemantauan, dan rekapitulasi kehadiran secara digital. Sistem ini membantu mengurangi kesalahan pencatatan manual serta mempercepat proses pembuatan laporan presensi.\n\nDibangun dengan antarmuka yang bersih dan responsif sehingga memudahkan pengelola maupun pengguna dalam mengakses riwayat kehadiran dengan cepat.",
+      en: "SIMAP Presensi is an information system designed to streamline digital attendance recording, monitoring, and reporting. It helps reduce manual logging errors and speeds up the generation of attendance summaries.\n\nBuilt with a clean and responsive interface, making it easy for administrators and users to access attendance records quickly.",
+      ja: "SIMAP Presensiは、デジタルでの出席記録・監視・集計を効率化するために設計された情報システムです。手作業による記録ミスを減らし、出席レポートの作成を迅速化します。\n\nシンプルでレスポンシブなインターフェースを採用し、管理者・利用者の双方が履歴をすぐに確認できます。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "PostgreSQL"],
+    imageUrl: "/images/projects/simap-presensi.png",
+    demoUrl: "",
+    repoUrl: "https://github.com/",
+  },
+];

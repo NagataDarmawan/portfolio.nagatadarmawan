@@ -1,0 +1,17 @@
+export const runningSkills: string[] = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express.js",
+  "NestJS",
+  "MySQL",
+  "PostgreSQL",
+  "Git",
+  "GitHub",
+  "Docker",
+  "VS Code",
+];
