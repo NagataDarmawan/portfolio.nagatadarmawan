@@ -4,6 +4,8 @@ export const education = {
   titleHighlight: "dan pencapaian.",
   eduHeading: "Pendidikan",
   certHeading: "Sertifikat & Pelatihan",
+  issuedLabel: "Diterbitkan",
+  credentialIdLabel: "ID Kredensial",
   closeAria: "Tutup pratinjau sertifikat",
   prevAria: "Sertifikat sebelumnya",
   nextAria: "Sertifikat berikutnya",
