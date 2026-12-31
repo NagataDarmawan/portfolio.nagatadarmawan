@@ -100,3 +100,19 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Animasi Maskot Robot Naik-Turun Halus */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  display: inline-block;
+  will-change: transform;
+  animation: float-slow 3s ease-in-out infinite;
+}

@@ -15,13 +15,11 @@ export default function FloatingAiButton() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? "Tutup AI Assistant" : "Buka AI Assistant"}
-        aria-expanded={isOpen}
-        title="AI Assistant (Tahap Pengembangan)"
-        className="group fixed bottom-5 right-5 z-50 cursor-pointer bg-transparent p-0 transition-transform duration-200 hover:-translate-y-1.5 active:translate-y-0"
+        aria-label={isOpen ? "Tutup asisten AI" : "Buka asisten AI"}
+        className="fixed bottom-6 right-6 z-50 cursor-pointer transition-transform duration-300 hover:scale-105"
       >
-        <div className="drop-shadow-[3px_3px_0_var(--color-ink)] transition-all duration-200 group-hover:drop-shadow-[5px_5px_0_var(--color-ink)]">
-          <RobotMascot className="h-16 w-16" />
+        <div className={isOpen ? "" : "animate-float-slow"}>
+          <RobotMascot className="h-14 w-14" isWaving={isOpen} />
         </div>
       </button>
     </>
