@@ -35,56 +35,67 @@ export default function ProjectCard({
   const showImage = Boolean(project.imageUrl?.trim()) && !imgError;
 
   return (
-    <article
+    <div
       onClick={onClick}
-      className={`group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-ink text-cream transition-all duration-500 ease-out select-none ${
+      className={`group relative flex h-full w-full cursor-pointer text-left select-none transition-all duration-500 ease-out ${
         isActive
-          ? "border-accent/60 shadow-2xl shadow-ink/40"
-          : "border-cream/15 brightness-[0.65] grayscale hover:brightness-90"
+          ? "opacity-100"
+          : "opacity-75 brightness-[0.65] grayscale hover:opacity-95 hover:brightness-90"
       }`}
     >
-      {/* Gambar / Thumbnail Background */}
-      <div className="relative h-full w-full overflow-hidden">
-        {showImage ? (
-          <img
-            ref={imgRef}
-            src={project.imageUrl}
-            alt={project.title}
-            onError={() => setImgError(true)}
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-ink via-[#1f1f1f] to-ink px-6 pb-28 text-center sm:pb-32">
-            <span className="break-words text-2xl font-extrabold leading-tight tracking-tight text-cream/90 sm:text-3xl">
+      {/* Offset Shadow Oranye (muncul saat aktif) */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 rounded-xl bg-accent transition-transform duration-300 ${
+          isActive
+            ? "translate-x-1.5 translate-y-1.5 group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+            : "translate-x-0 translate-y-0 opacity-0"
+        }`}
+      />
+
+      {/* Card Utama (Tetap Tema Gelap) */}
+      <article
+        className={`relative flex w-full flex-col overflow-hidden rounded-xl border bg-ink text-cream transition-transform duration-300 ${
+          isActive
+            ? "border-accent/60 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+            : "border-cream/15"
+        }`}
+      >
+        {/* Thumbnail */}
+        <div className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden border-b border-cream/15 bg-black text-center">
+          {showImage ? (
+            <>
+              {/* Background blur mengisi sisa ruang */}
+              <img
+                src={project.imageUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-35 blur-md"
+              />
+              {/* Gambar utama utuh tanpa terpotong */}
+              <img
+                ref={imgRef}
+                src={project.imageUrl}
+                alt={project.title}
+                onError={() => setImgError(true)}
+                className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+              />
+            </>
+          ) : (
+            <span className="px-4 text-xl font-extrabold tracking-tight text-cream/90 sm:text-2xl">
               {project.title}
             </span>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* Gradient Gelap di Bagian Bawah */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t transition-opacity duration-300 ${
-            isActive
-              ? "from-ink via-ink/80 to-ink/10"
-              : "from-ink via-ink/55 to-transparent"
-          }`}
-        />
-
-        {/* Info Bawah Card */}
-        <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end p-5 sm:p-6">
-          <div className="flex items-end justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-cream/65">
-                {project.year}
-              </p>
-              <h3 className="mt-1 text-lg font-extrabold leading-snug tracking-tight text-cream sm:text-xl">
-                {project.title}
-              </h3>
-            </div>
-
+        {/* Konten */}
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-semibold text-cream/60">
+              {project.year}
+            </span>
             <span
-              className={`shrink-0 font-mono text-2xl font-extrabold leading-none tracking-tight sm:text-3xl ${
+              className={`font-mono text-[11px] font-bold ${
                 isActive ? "text-accent" : "text-cream/40"
               }`}
             >
@@ -92,13 +103,28 @@ export default function ProjectCard({
             </span>
           </div>
 
+          <h3 className="mt-2 text-lg font-extrabold tracking-tight text-cream sm:text-xl">
+            {project.title}
+          </h3>
+
+          <p className="mt-2 flex-1 text-xs leading-relaxed text-cream/75 sm:text-sm">
+            {summaryText}
+          </p>
+
+          {/* CTA Lihat Detail (tampil saat aktif) */}
           {isActive && (
-            <p className="mt-2.5 text-xs leading-relaxed text-cream/80 sm:text-[13px]">
-              {summaryText}
-            </p>
+            <div className="mt-4 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+              <span>Lihat detail</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </div>
           )}
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

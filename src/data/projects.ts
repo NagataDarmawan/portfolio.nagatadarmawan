@@ -23,6 +23,26 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
+    id: "nagata-darmawan",
+    category: "software",
+    title: "Nagata Darmawan",
+    year: "2026",
+    summary: {
+      id: "Website portofolio dan dokumentasi belajar pribadi yang mencakup pengembangan web, keuangan, serta proyek pilihan.",
+      en: "Personal portfolio and learning documentation website covering web development, finance, and selected projects.",
+      ja: "Web開発、金融、および制作プロジェクトをまとめた個人ポートフォリオ・学習記録サイト。",
+    },
+    description: {
+      id: "Nagata Darmawan adalah website personal branding, portofolio, dan dokumentasi belajar pribadi yang mencakup bidang pengembangan web, keuangan, serta berbagai proyek teknologi yang dikerjakan.\n\nDibangun menggunakan Next.js dan Tailwind CSS dengan dukungan multibahasa (ID/EN/JA), navigasi dinamis, halaman daftar proyek dengan filter serta paginasi, dan halaman detail proyek berbasis dynamic routing.",
+      en: "Nagata Darmawan is a personal branding, portfolio, and learning documentation website covering web development, finance, and various technology projects.\n\nBuilt with Next.js and Tailwind CSS, it features multi-language support (ID/EN/JA), dynamic navigation, a project index with filtering and pagination, and dynamic routing for individual project detail pages.",
+      ja: "Nagata Darmawanは、Web開発、金融、各種テクノロジープロジェクトを扱うパーソナルブランディング・ポートフォリオ兼学習記録サイトです。\n\nNext.jsとTailwind CSSで構築され、多言語対応（ID/EN/JA）、動的ナビゲーション、フィルタ・ページネーション付きプロジェクト一覧、動的ルーティングによる詳細ページを備えています。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/nagatadarmawan.png",
+    demoUrl: "https://nagatadarmawan.vercel.app",
+    repoUrl: "https://github.com/",
+  },
+  {
     id: "agrofly",
     category: "software",
     title: "AgroFly",
@@ -58,7 +78,7 @@ export const projectsData: ProjectItem[] = [
       ja: "Persekat Tegal（BolaTegal）は、地元サッカークラブPersekat Tegalを応援する非公式ファンサイトのコンセプトです。試合情報、ハイライト、選手プロフィール、リーグ順位表をシンプルで見やすいUIにまとめています。\n\nデスクトップとモバイルの両方で快適に閲覧できるよう、表示速度と読みやすさを重視して構築しました。",
     },
     tags: ["Next.js", "Tailwind CSS", "TypeScript"],
-    imageUrl: "/images/projects/persekat-tegal.png",
+    imageUrl: "/images/projects/bolategal.png",
     demoUrl: "https://bolategal.vercel.app",
     repoUrl: "https://github.com/",
   },
@@ -80,26 +100,6 @@ export const projectsData: ProjectItem[] = [
     tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     imageUrl: "/images/projects/ribuanmdpl.png",
     demoUrl: "https://ribuanmdpl.vercel.app",
-    repoUrl: "https://github.com/",
-  },
-  {
-    id: "nagata-darmawan",
-    category: "software",
-    title: "Nagata Darmawan",
-    year: "2026",
-    summary: {
-      id: "Website portofolio dan dokumentasi belajar pribadi yang mencakup pengembangan web, keuangan, serta proyek pilihan.",
-      en: "Personal portfolio and learning documentation website covering web development, finance, and selected projects.",
-      ja: "Web開発、金融、および制作プロジェクトをまとめた個人ポートフォリオ・学習記録サイト。",
-    },
-    description: {
-      id: "Nagata Darmawan adalah website personal branding, portofolio, dan dokumentasi belajar pribadi yang mencakup bidang pengembangan web, keuangan, serta berbagai proyek teknologi yang dikerjakan.\n\nDibangun menggunakan Next.js dan Tailwind CSS dengan dukungan multibahasa (ID/EN/JA), navigasi dinamis, halaman daftar proyek dengan filter serta paginasi, dan halaman detail proyek berbasis dynamic routing.",
-      en: "Nagata Darmawan is a personal branding, portfolio, and learning documentation website covering web development, finance, and various technology projects.\n\nBuilt with Next.js and Tailwind CSS, it features multi-language support (ID/EN/JA), dynamic navigation, a project index with filtering and pagination, and dynamic routing for individual project detail pages.",
-      ja: "Nagata Darmawanは、Web開発、金融、各種テクノロジープロジェクトを扱うパーソナルブランディング・ポートフォリオ兼学習記録サイトです。\n\nNext.jsとTailwind CSSで構築され、多言語対応（ID/EN/JA）、動的ナビゲーション、フィルタ・ページネーション付きプロジェクト一覧、動的ルーティングによる詳細ページを備えています。",
-    },
-    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
-    imageUrl: "/images/projects/nagata-darmawan.png",
-    demoUrl: "https://nagatadarmawan.vercel.app",
     repoUrl: "https://github.com/",
   },
   {

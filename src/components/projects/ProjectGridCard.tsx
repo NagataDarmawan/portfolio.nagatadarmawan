@@ -33,12 +33,22 @@ export default function ProjectGridCard({
         {/* Thumbnail */}
         <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-ink bg-ink text-center">
           {project.imageUrl && !imgError ? (
-            <img
-              src={project.imageUrl}
-              alt={project.title}
-              onError={() => setImgError(true)}
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            />
+            <>
+              {/* Background blur mengisi sisa ruang */}
+              <img
+                src={project.imageUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-35 blur-md"
+              />
+              {/* Gambar utama utuh tanpa terpotong */}
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                onError={() => setImgError(true)}
+                className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+              />
+            </>
           ) : (
             <span className="px-4 text-xl font-extrabold tracking-tight text-cream sm:text-2xl">
               {project.title}
