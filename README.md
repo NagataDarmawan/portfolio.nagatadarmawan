@@ -9,7 +9,6 @@ Website personal branding, portofolio, dan dokumentasi belajar pribadi milik **N
 ## ✨ Fitur Utama
 
 - **Multibahasa (ID / EN / JA):** Dukungan penuh tiga bahasa (Indonesia, Inggris, dan Jepang) menggunakan React Context.
-- **Tema Terang & Gelap:** Palet warna minimalis kontras tinggi (`cream` / `ink` / `accent`) dengan transisi halus.
 - **Asisten AI (Nagata AI) Berbasis RAG:**
   - Terintegrasi dengan **Google Gemini API** (`gemini-3.5-flash-lite`) melalui Next.js API Route (`/api/chat`).
   - Konteks jawaban difilter langsung dari knowledge base lokal menggunakan *retriever* sehingga jawaban akurat, ringkas, dan bebas halusinasi.
