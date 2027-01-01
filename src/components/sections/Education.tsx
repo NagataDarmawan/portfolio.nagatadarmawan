@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { educationData, certificatesData } from "@/data/education";
-import Button from "@/components/ui/Button";
 import WaveDivider from "@/components/ui/WaveDivider";
 import DashedCircles from "@/components/ui/DashedCircles";
 import CertificateCard from "@/components/education/CertificateCard";
@@ -19,6 +18,9 @@ const educationLabels = {
   en: educationEn,
   ja: educationJa,
 };
+
+const navButtonClass =
+  "flex h-10 w-11 -skew-x-12 cursor-pointer items-center justify-center border-2 border-cream bg-accent font-mono text-base font-bold text-white shadow-[3px_3px_0_0_var(--color-cream)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none";
 
 export default function Education() {
   const { lang } = useLanguage();
@@ -155,27 +157,29 @@ export default function Education() {
 
               {totalCerts > 1 && (
                 <div className="mt-5 flex items-center justify-center gap-4">
-                  <Button
+                  <button
                     type="button"
-                    variant="outline"
                     onClick={handleMobilePrev}
-                    className="h-10 w-10 px-0 py-0 font-mono text-base font-bold sm:px-0"
+                    className={navButtonClass}
                   >
                     <span className="sr-only">{t.prevAria}</span>
-                    <span aria-hidden="true">&lt;</span>
-                  </Button>
+                    <span aria-hidden="true" className="skew-x-12">
+                      &lt;
+                    </span>
+                  </button>
                   <span className="min-w-[4.5ch] text-center font-mono text-sm font-bold text-cream tabular-nums">
                     {mobileCertIndex + 1} / {totalCerts}
                   </span>
-                  <Button
+                  <button
                     type="button"
-                    variant="outline"
                     onClick={handleMobileNext}
-                    className="h-10 w-10 px-0 py-0 font-mono text-base font-bold sm:px-0"
+                    className={navButtonClass}
                   >
                     <span className="sr-only">{t.nextAria}</span>
-                    <span aria-hidden="true">&gt;</span>
-                  </Button>
+                    <span aria-hidden="true" className="skew-x-12">
+                      &gt;
+                    </span>
+                  </button>
                 </div>
               )}
             </div>
@@ -200,27 +204,29 @@ export default function Education() {
 
               {totalDesktopPages > 1 && (
                 <div className="mt-6 flex items-center justify-center gap-4">
-                  <Button
+                  <button
                     type="button"
-                    variant="outline"
                     onClick={handleDesktopPrev}
-                    className="h-10 w-10 px-0 py-0 font-mono text-base font-bold sm:px-0"
+                    className={navButtonClass}
                   >
                     <span className="sr-only">{t.prevAria}</span>
-                    <span aria-hidden="true">&lt;</span>
-                  </Button>
+                    <span aria-hidden="true" className="skew-x-12">
+                      &lt;
+                    </span>
+                  </button>
                   <span className="min-w-[4.5ch] text-center font-mono text-sm font-bold text-cream tabular-nums">
                     {desktopPage + 1} / {totalDesktopPages}
                   </span>
-                  <Button
+                  <button
                     type="button"
-                    variant="outline"
                     onClick={handleDesktopNext}
-                    className="h-10 w-10 px-0 py-0 font-mono text-base font-bold sm:px-0"
+                    className={navButtonClass}
                   >
                     <span className="sr-only">{t.nextAria}</span>
-                    <span aria-hidden="true">&gt;</span>
-                  </Button>
+                    <span aria-hidden="true" className="skew-x-12">
+                      &gt;
+                    </span>
+                  </button>
                 </div>
               )}
             </div>

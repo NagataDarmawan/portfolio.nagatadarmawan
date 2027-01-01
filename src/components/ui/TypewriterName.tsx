@@ -38,6 +38,7 @@ export default function TypewriterName({
       }, deletingSpeed);
     } else if (isDeleting && displayedText.length === 0) {
       // Kembali kosong, mulai ketik dari "N" lagi
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsDeleting(false);
     }
 

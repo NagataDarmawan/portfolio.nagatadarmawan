@@ -132,7 +132,7 @@ export default function Footer() {
         type="button"
         onClick={scrollToTop}
         aria-label={t.backToTop}
-        className={`group fixed bottom-6 left-6 z-50 flex h-11 w-12 -skew-x-12 cursor-pointer items-center justify-center border-2 border-cream/30 bg-ink font-mono text-lg font-bold text-cream shadow-[3px_3px_0_0_var(--color-accent)] transition-all duration-300 hover:translate-x-0.5 hover:translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white hover:shadow-none ${
+        className={`group fixed bottom-6 left-6 z-50 flex h-11 w-12 -skew-x-12 cursor-pointer items-center justify-center border-2 border-cream bg-accent font-mono text-lg font-bold text-white shadow-[3px_3px_0_0_var(--color-cream)] transition-all duration-300 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none ${
           isAtBottom
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
