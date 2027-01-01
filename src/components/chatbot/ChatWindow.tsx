@@ -139,7 +139,13 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
       {/* Header Oranye */}
       <div className="flex items-center justify-between border-b-2 border-ink bg-accent px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
-          <RobotMascot className="h-9 w-9 shrink-0" isWaving={false} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-cream p-0.5 shadow-[2px_2px_0_0_var(--color-ink)]">
+            <RobotMascot
+              className="h-full w-full"
+              isWaving={false}
+              showBubble={false}
+            />
+          </div>
           <div className="leading-tight">
             <p className="text-sm font-bold tracking-tight">Nagata AI</p>
             <p className="font-mono text-[10px] text-white/85">AI Assistant</p>
@@ -177,7 +183,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             >
               {msg.content}
             </div>
-          )
+          ),
         )}
 
         {isLoading && (
