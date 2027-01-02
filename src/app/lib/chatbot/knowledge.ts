@@ -30,11 +30,47 @@ const isRealRepoUrl = (url?: string) => {
 };
 
 const uniqueLower = (items: string[]) =>
-  Array.from(new Set(items.map((item) => item.trim().toLowerCase()).filter(Boolean)));
+  Array.from(
+    new Set(items.map((item) => item.trim().toLowerCase()).filter(Boolean))
+  );
+
+// Deteksi otomatis apakah di projectsData sudah ada proyek mobile apps
+const MOBILE_KEYWORDS = [
+  "mobile",
+  "android",
+  "ios",
+  "flutter",
+  "dart",
+  "react native",
+  "kotlin",
+  "swift",
+];
+
+const mobileProjects = projectsData.filter((project) => {
+  const searchable = [
+    project.title,
+    project.summary.id,
+    project.description?.id ?? "",
+    ...project.tags,
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  return MOBILE_KEYWORDS.some((kw) => searchable.includes(kw));
+});
+
+const mobileProjectAvailabilityText =
+  mobileProjects.length > 0
+    ? ` Proyek kategori/berbasis mobile apps yang tersedia (${mobileProjects.length}): ${mobileProjects
+        .map((p) => p.title)
+        .join(", ")}.`
+    : " Saat ini Nagata BELUM memiliki proyek mobile apps (Android/iOS/Flutter) yang dipublikasikan di daftar proyek portofolio ini. Seluruh proyek yang ditampilkan saat ini merupakan aplikasi berbasis web.";
 
 // Gabungkan seluruh skill dari i18n/id/skills.ts + tambahan dari runningSkills (Hero marquee)
 const groupedSkillItems = skills.groups.flatMap((group) => group.items);
-const groupedSkillSet = new Set(groupedSkillItems.map((item) => item.toLowerCase()));
+const groupedSkillSet = new Set(
+  groupedSkillItems.map((item) => item.toLowerCase())
+);
 const extraRunningSkills = runningSkills.filter(
   (item) => !groupedSkillSet.has(item.toLowerCase())
 );
@@ -143,6 +179,16 @@ const allProjectsSummaryChunk: KnowledgeChunk = {
     "arsip",
     "demo",
     "link",
+    "mobile",
+    "mobile app",
+    "mobile apps",
+    "aplikasi mobile",
+    "android",
+    "ios",
+    "flutter",
+    "dart",
+    "ada",
+    "punya",
   ],
   content: `Daftar lengkap proyek Nagata (${projectsData.length} proyek): ${projectsData
     .map((p) => {
@@ -152,7 +198,7 @@ const allProjectsSummaryChunk: KnowledgeChunk = {
         : " - belum ada live demo publik";
       return `${p.title} (${categoryLabel}, ${p.year})${demo}`;
     })
-    .join("; ")}. Detail lengkap setiap proyek juga dapat dilihat di halaman /projects pada website ini.`,
+    .join("; ")}.${mobileProjectAvailabilityText} Detail lengkap setiap proyek juga dapat dilihat di halaman /projects pada website ini.`,
 };
 
 // 2. Otomatis ubah educationData jadi chunk
@@ -302,7 +348,7 @@ const staticChunks: KnowledgeChunk[] = [
       ...groupedSkillItems,
       ...extraRunningSkills,
     ]),
-    content: `Keahlian, bahasa pemrograman, framework, database, dan tools yang tercantum di portofolio Nagata meliputi: ${fullSkillsDescription}`,
+    content: `Keahlian, bahasa pemrograman, framework, database, dan tools yang tercantum di portofolio Nagata meliputi: ${fullSkillsDescription} Catatan: daftar keahlian ini tidak selalu berarti sudah ada proyek yang dipublikasikan untuk setiap teknologi; selalu rujuk daftar proyek (projects-summary) untuk memastikan proyek apa saja yang sudah ada.`,
   },
   {
     id: "contact-main",
