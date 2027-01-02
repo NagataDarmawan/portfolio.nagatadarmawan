@@ -53,5 +53,16 @@ export const skills = {
         "Vercel",
       ],
     },
+    {
+      title: "AI Tools",
+      items: [
+        "Gemini",
+        "ChatGPT",
+        "Claude",
+        "GitHub Copilot",
+        "Google Antigravity",
+        "OpenAI Codex",
+      ],
+    },
   ],
 };

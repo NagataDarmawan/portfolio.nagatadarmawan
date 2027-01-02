@@ -39,4 +39,18 @@ export const skillIcons: Record<string, string> = {
     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
   Postman:
     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
+
+  // AI Tools
+  Gemini:
+    "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/gemini-color.svg",
+  ChatGPT:
+    "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg",
+  Claude:
+    "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claude-color.svg",
+  "GitHub Copilot":
+    "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/githubcopilot.svg",
+  "Google Antigravity":
+    "/images/icons/antigravity.svg",
+  "OpenAI Codex":
+    "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg",
 };
