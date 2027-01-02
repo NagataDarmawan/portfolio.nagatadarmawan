@@ -124,111 +124,132 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
 
   return (
     <>
-      <main className="min-h-screen w-full overflow-hidden bg-cream pb-20 text-ink md:pb-28">
-        <ProjectHero
-          project={project}
-          heroImage={heroImage}
-          categoryLabel={t.categories[project.category]}
-          backToProjectsLabel={u.backToProjects}
-          demoLabel={t.demoLabel}
-          repoLabel={t.repoLabel}
-        />
+      <main className="relative min-h-screen w-full overflow-hidden bg-cream pb-20 text-ink md:pb-28">
+        {/* Background Layer: Grid Kotak-Kotak (Sama seperti About, Contact & Hero) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <div
+            className="absolute inset-0 opacity-[0.1]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, var(--color-ink, #111111) 1px, transparent 1px), linear-gradient(to bottom, var(--color-ink, #111111) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+              maskImage:
+                "radial-gradient(ellipse 90% 80% at 50% 45%, black 60%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 90% 80% at 50% 45%, black 60%, transparent 100%)",
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12 lg:px-16">
-          <ProjectGallery
-            title={project.title}
-            images={galleryImages}
-            onSelect={setLightboxIndex}
+        <div className="relative z-10">
+          <ProjectHero
+            project={project}
+            heroImage={heroImage}
+            categoryLabel={t.categories[project.category]}
+            backToProjectsLabel={u.backToProjects}
+            demoLabel={t.demoLabel}
+            repoLabel={t.repoLabel}
           />
 
-          {/* Tentang Proyek (kiri) + Box 3D Tahun, Kategori & Teknologi (kanan) */}
-          <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
-            <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                {u.overviewLabel}
-              </h2>
-              <p className="mt-4 max-w-4xl whitespace-pre-line text-base leading-relaxed text-ink-muted sm:text-lg">
-                {getDescription(project)}
-              </p>
-            </div>
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12 lg:px-16">
+            <ProjectGallery
+              title={project.title}
+              images={galleryImages}
+              onSelect={setLightboxIndex}
+            />
 
-            {/* Box 3D Info Proyek */}
-            <aside className="border-2 border-ink bg-cream-dark p-5 shadow-[4px_4px_0_0_var(--color-ink)] sm:p-6">
-              <div className="flex items-center gap-6 border-b border-ink/15 pb-4">
-                <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
-                    {u.yearLabel}
-                  </p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-ink">
-                    {project.year}
-                  </p>
-                </div>
-
-                <div className="h-7 w-px bg-ink/15" />
-
-                <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
-                    {u.categoryLabel}
-                  </p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-ink">
-                    {t.categories[project.category]}
-                  </p>
-                </div>
+            {/* Tentang Proyek (kiri) + Box 3D Tahun, Kategori & Teknologi (kanan) */}
+            <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
+              <div>
+                <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                  {u.overviewLabel}
+                </h2>
+                <p className="mt-4 max-w-4xl whitespace-pre-line text-base leading-relaxed text-ink-muted sm:text-lg">
+                  {getDescription(project)}
+                </p>
               </div>
 
-              {project.tags.length > 0 && (
-                <div className="pt-4">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
-                    {u.techLabel}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded border border-ink/25 bg-cream px-2.5 py-1 font-mono text-[11px] font-semibold text-ink"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+              {/* Box 3D Info Proyek */}
+              <aside className="border-2 border-ink bg-cream-dark p-5 shadow-[4px_4px_0_0_var(--color-ink)] sm:p-6">
+                <div className="flex items-center gap-6 border-b border-ink/15 pb-4">
+                  <div>
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
+                      {u.yearLabel}
+                    </p>
+                    <p className="mt-0.5 font-mono text-sm font-bold text-ink">
+                      {project.year}
+                    </p>
+                  </div>
+
+                  <div className="h-7 w-px bg-ink/15" />
+
+                  <div>
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
+                      {u.categoryLabel}
+                    </p>
+                    <p className="mt-0.5 font-mono text-sm font-bold text-ink">
+                      {t.categories[project.category]}
+                    </p>
                   </div>
                 </div>
-              )}
-            </aside>
-          </div>
 
-          {/* Proyek Lainnya (seperti Berita Lainnya) */}
-          <RelatedProjects
-            projects={relatedProjects}
-            categories={t.categories}
-            headingLabel={u.otherProjects}
-            viewAllLabel={u.viewAll}
-          />
-
-          {(prevProject || nextProject) && (
-            <div className="mt-16 flex flex-col justify-between gap-4 border-t border-ink/15 pt-8 sm:flex-row">
-              {prevProject ? (
-                <Button
-                  href={`/projects/${prevProject.id}`}
-                  variant="outline"
-                  className="!font-mono !text-xs !font-bold"
-                >
-                  ← {u.prevProject}
-                </Button>
-              ) : (
-                <div />
-              )}
-
-              {nextProject && (
-                <Button
-                  href={`/projects/${nextProject.id}`}
-                  variant="primary"
-                  className="!font-mono !text-xs !font-bold"
-                >
-                  {u.nextProject} →
-                </Button>
-              )}
+                {project.tags.length > 0 && (
+                  <div className="pt-4">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted">
+                      {u.techLabel}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded border border-ink/25 bg-cream px-2.5 py-1 font-mono text-[11px] font-semibold text-ink"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </aside>
             </div>
-          )}
+
+            {/* Proyek Lainnya (seperti Berita Lainnya) */}
+            <RelatedProjects
+              projects={relatedProjects}
+              categories={t.categories}
+              headingLabel={u.otherProjects}
+              viewAllLabel={u.viewAll}
+            />
+
+            {(prevProject || nextProject) && (
+              <div className="mt-16 flex flex-col justify-between gap-4 border-t border-ink/15 pt-8 sm:flex-row">
+                {prevProject ? (
+                  <Button
+                    href={`/projects/${prevProject.id}`}
+                    variant="outline"
+                    className="!font-mono !text-xs !font-bold"
+                  >
+                    ← {u.prevProject}
+                  </Button>
+                ) : (
+                  <div />
+                )}
+
+                {nextProject && (
+                  <Button
+                    href={`/projects/${nextProject.id}`}
+                    variant="primary"
+                    className="!font-mono !text-xs !font-bold"
+                  >
+                    {u.nextProject} →
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </main>
 

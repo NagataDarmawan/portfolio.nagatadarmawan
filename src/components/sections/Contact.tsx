@@ -44,9 +44,28 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-cream-dark py-20 md:py-28"
+      className="relative w-full overflow-hidden bg-cream-dark py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-12 lg:px-16">
+      {/* Background Layer: Grid Kotak-Kotak (Sama seperti About & Hero) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div
+          className="absolute inset-0 opacity-[0.1]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, var(--color-ink, #111111) 1px, transparent 1px), linear-gradient(to bottom, var(--color-ink, #111111) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+            maskImage:
+              "radial-gradient(ellipse 90% 80% at 50% 45%, black 60%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 90% 80% at 50% 45%, black 60%, transparent 100%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 md:px-12 lg:px-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sisi Kiri: Info Kontak */}
           <div className="lg:col-span-5">
