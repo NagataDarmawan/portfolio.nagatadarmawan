@@ -17,6 +17,7 @@ export interface ProjectItem {
   };
   tags: string[];
   imageUrl?: string; // Isi URL atau path lokal "/images/..." (opsional)
+  gallery?: string[]; // Daftar foto untuk galeri di halaman detail (gaya Play Store)
   demoUrl?: string;
   repoUrl?: string;
 }
@@ -39,6 +40,13 @@ export const projectsData: ProjectItem[] = [
     },
     tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     imageUrl: "/images/projects/nagatadarmawan.png",
+    gallery: [
+      "/images/projects/nagatadarmawan.png",
+      "/images/projects/agrofly.png",
+      "/images/projects/bolategal.png",
+      "/images/projects/ribuanmdpl.png",
+      "/images/projects/angonduit.png",
+    ],
     demoUrl: "https://nagatadarmawan.vercel.app",
     repoUrl: "https://github.com/",
   },
