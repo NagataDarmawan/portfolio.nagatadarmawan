@@ -27,7 +27,6 @@ export default function CertificateModal({
   onPrev,
   onNext,
 }: CertificateModalProps) {
-  const totalCerts = certificates.length;
   const selectedCert =
     selectedIndex !== null ? certificates[selectedIndex] : null;
 
@@ -64,55 +63,32 @@ export default function CertificateModal({
       className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-cream/20 bg-cream text-ink shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+      {/* Tombol Tutup × Kotak Putih 3D Oranye di Pojok Kanan Atas */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={labels.closeAria}
+        className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-ink bg-white font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--color-accent)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none sm:top-6 sm:right-6 sm:h-10 sm:w-10"
       >
-        {/* Area Gambar */}
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-ink">
-          {selectedCert.imageUrl ? (
-            <img
-              src={selectedCert.imageUrl}
-              alt={selectedCert.title[lang]}
-              className="h-full w-full object-contain"
-            />
-          ) : (
-            <span className="px-14 text-center font-mono text-xs uppercase tracking-widest text-cream/50">
-              {labels.emptyModalText}
-            </span>
-          )}
+        ×
+      </button>
 
-          {/* Tombol Tutup × Miring 3D */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={labels.closeAria}
-            className="absolute top-3 right-3 flex h-8 w-8 -skew-x-12 cursor-pointer items-center justify-center border-2 border-ink bg-accent font-mono text-base font-bold text-white shadow-[2px_2px_0_0_var(--color-cream)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none sm:top-4 sm:right-4 sm:h-9 sm:w-9 sm:text-lg"
-          >
-            <span aria-hidden="true" className="skew-x-12 leading-none">
-              ×
-            </span>
-          </button>
-        </div>
-
-        {/* Info Sertifikat */}
-        <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
-          <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted tabular-nums">
-              {selectedIndex + 1} / {totalCerts}
-            </p>
-            <h4 className="mt-0.5 text-lg font-extrabold tracking-tight text-ink">
-              {selectedCert.title[lang]}
-            </h4>
-            <p className="mt-0.5 font-mono text-xs text-ink-muted">
-              {selectedCert.issuer[lang]}
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 -skew-x-12 items-center bg-accent px-3 py-1 font-mono text-[10px] font-bold text-white">
-            <span className="skew-x-12">{selectedCert.year}</span>
-          </span>
-        </div>
-      </div>
+      {/* Foto Sertifikat Saja */}
+      {selectedCert.imageUrl ? (
+        <img
+          src={selectedCert.imageUrl}
+          alt={selectedCert.title[lang]}
+          onClick={(e) => e.stopPropagation()}
+          className="max-h-[85vh] w-auto max-w-full object-contain"
+        />
+      ) : (
+        <span
+          onClick={(e) => e.stopPropagation()}
+          className="px-6 text-center font-mono text-xs uppercase tracking-widest text-cream/70"
+        >
+          {labels.emptyModalText}
+        </span>
+      )}
     </div>
   );
 }
