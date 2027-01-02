@@ -51,6 +51,26 @@ export const projectsData: ProjectItem[] = [
     repoUrl: "https://github.com/",
   },
   {
+    id: "portfolio-nagata",
+    category: "software",
+    title: "Portfolio Nagata Darmawan",
+    year: "2026",
+    summary: {
+      id: "Website portofolio developer interaktif yang menampilkan profil, keahlian teknis, dan etalase proyek pilihan secara ringkas.",
+      en: "Interactive developer portfolio website showcasing profile, technical skills, and curated software projects.",
+      ja: "プロフィール、技術スキル、厳選された開発プロジェクトを分かりやすく紹介するインタラクティブな開発者ポートフォリオサイト。",
+    },
+    description: {
+      id: "Portfolio Nagata Darmawan adalah website portofolio developer yang dirancang sebagai etalase utama untuk menampilkan karya, keahlian teknis, dan pengalaman pengembangan perangkat lunak secara terstruktur.\n\nWebsite ini menampilkan deretan proyek pilihan mulai dari AgroFly, Persekat Tegal, ribuanMDPL.id, AngonDuit, hingga SIMESTRA Ekstrakurikuler lengkap dengan ringkasan, tech stack, dan tautan akses langsung.\n\nDibangun menggunakan Next.js, Tailwind CSS, dan TypeScript dengan antarmuka responsif, performa pemuatan cepat, serta navigasi yang intuitif sehingga nyaman dijelajahi baik oleh rekruter, kolaborator, maupun pengunjung melalui desktop maupun perangkat seluler.",
+      en: "Portfolio Nagata Darmawan is a developer portfolio website designed as a central showcase for presenting software engineering works, technical skills, and development experience in a structured layout.\n\nIt highlights curated projects including AgroFly, Persekat Tegal, ribuanMDPL.id, AngonDuit, and SIMESTRA Ekstrakurikuler, complete with summaries, tech stacks, and direct links.\n\nBuilt with Next.js, Tailwind CSS, and TypeScript, it delivers a responsive interface, fast loading performance, and intuitive navigation tailored for recruiters, collaborators, and visitors across both desktop and mobile devices.",
+      ja: "Portfolio Nagata Darmawan は、ソフトウェア開発の実績、技術スキル、開発経験を分かりやすく紹介するために設計された開発者ポートフォリオサイトです。\n\nAgroFly、Persekat Tegal、ribuanMDPL.id、AngonDuit、SIMESTRA Ekstrakurikulerなどの厳選プロジェクトを、概要・使用技術・直接リンクとともに掲載しています。\n\nNext.js、Tailwind CSS、TypeScriptで構築され、レスポンシブなデザインと高速な表示性能、直感的なナビゲーションにより、採用担当者や協業者、訪問者がPC・スマートフォンのどちらからでも快適に閲覧できます。",
+    },
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    imageUrl: "/images/projects/portfolionagatadarmawan.png",
+    demoUrl: "https://portfolionagatadarmawan.vercel.app",
+    repoUrl: "https://github.com/NagataDarmawan/portfolio.nagatadarmawan.git",
+  },
+  {
     id: "agrofly",
     category: "software",
     title: "AgroFly",

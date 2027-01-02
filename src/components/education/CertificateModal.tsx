@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import type { CertificateItem } from "@/data/education";
-import Button from "@/components/ui/Button";
 
 interface CertificateModalProps {
   certificates: CertificateItem[];
@@ -69,6 +68,7 @@ export default function CertificateModal({
         className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-cream/20 bg-cream text-ink shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Area Gambar */}
         <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-ink">
           {selectedCert.imageUrl ? (
             <img
@@ -82,37 +82,21 @@ export default function CertificateModal({
             </span>
           )}
 
+          {/* Tombol Tutup × Miring 3D */}
           <button
             type="button"
             onClick={onClose}
             aria-label={labels.closeAria}
-            className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-cream/25 bg-ink/85 font-mono text-lg font-bold text-cream transition-colors hover:border-accent hover:bg-accent hover:text-white"
+            className="absolute top-3 right-3 flex h-8 w-8 -skew-x-12 cursor-pointer items-center justify-center border-2 border-ink bg-accent font-mono text-base font-bold text-white shadow-[2px_2px_0_0_var(--color-cream)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none sm:top-4 sm:right-4 sm:h-9 sm:w-9 sm:text-lg"
           >
-            ×
+            <span aria-hidden="true" className="skew-x-12 leading-none">
+              ×
+            </span>
           </button>
-
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onPrev}
-            className="absolute left-3 top-1/2 h-10 w-10 -translate-y-1/2 px-0 py-0 font-mono text-base font-bold sm:px-0"
-          >
-            <span className="sr-only">{labels.prevAria}</span>
-            <span aria-hidden="true">&lt;</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onNext}
-            className="absolute right-3 top-1/2 h-10 w-10 -translate-y-1/2 px-0 py-0 font-mono text-base font-bold sm:px-0"
-          >
-            <span className="sr-only">{labels.nextAria}</span>
-            <span aria-hidden="true">&gt;</span>
-          </Button>
         </div>
 
-        <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+        {/* Info Sertifikat */}
+        <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-muted tabular-nums">
               {selectedIndex + 1} / {totalCerts}

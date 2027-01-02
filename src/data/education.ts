@@ -91,7 +91,7 @@ export const certificatesData: CertificateItem[] = [
       ja: "Digital Talent Scholarship",
     },
     credentialId: "212128331110-13",
-    imageUrl: "",
+    imageUrl: "images/sertifikat/Intermediate Assistant Web Developer - VBL (Digital Talent Academy).png",
   },
   {
     id: "dts-fundamental-web-dev",
